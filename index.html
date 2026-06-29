@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Minha Linda Mulher 💙</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Paleta de Cores Refinada e Chique */
+            --azul-profundo: #0c182e; /* Navy mais rico */
+            --azul-marinho: #1e3a8a; /* Azul marinho suave */
+            --azul-vibrante: #3b82f6; /* Azul vibrante, mas não agressivo */
+            --azul-claro: #bfdbfe; /* Azul pastel para detalhes */
+            --azul-fundo: #051020; /* Fundo dinâmico super profundo */
+            --branco: #ffffff;
+            --ouro: #e4b256; /* Toque dourado chique */
+            --texto-p: #ccd6e0; /* Texto de parágrafo claro para contraste */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--azul-fundo);
+            color: var(--branco);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Fundo Dinâmico com Partículas (Canvas) */
+        #dynamic-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background: radial-gradient(circle at center, var(--azul-profundo) 0%, var(--azul-fundo) 100%);
+        }
+
+        /* Efeito de corações flutuantes aprimorado */
+        #hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none; /* Deixa o usuário interagir com o conteúdo */
+        }
+
+        .heart {
+            position: absolute;
+            color: var(--ouro);
+            font-size: 1.5rem;
+            animation: floatHearts 12s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatHearts {
+            0% {
+                transform: translateY(110vh) translateX(0) scale(0.8) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-10vh) translateX(30px) scale(1.2) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Estilos de Texto e Animações */
+        h1, h2 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--ouro);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        p {
+            font-weight: 300;
+            color: var(--texto-p);
+            line-height: 1.8;
+            animation: fadeIn 2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes sectionFadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Seção Inicial (Hero) */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+        }
+
+        /* Seção da Carta */
+        .love-letter {
+            padding: 100px 20px;
+            position: relative;
+            z-index: 1;
+            animation: sectionFadeIn 1s ease-out;
+        }
+
+        .letter-content {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(12, 24, 46, 0.5); /* Vidro fosco sutil */
+            backdrop-filter: blur(8px);
+            padding: 60px 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border: 2px solid var(--ouro);
+            position: relative;
+        }
+
+        .letter-content::before {
+            content: "💙"; /* Selo de amor no topo */
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            color: var(--ouro);
+            background: var(--azul-fundo);
+            padding: 5px 15px;
+            border-radius: 50%;
+            border: 2px solid var(--ouro);
+        }
+
+        .letter-content h2 {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .letter-content p {
+            font-size: 1.2rem;
+            text-align: justify;
+            margin-bottom: 25px;
+        }
+
+        /* Seção da Galeria */
+        .gallery-section {
+            padding: 80px 20px 120px;
+            position: relative;
+            z-index: 1;
+            animation: sectionFadeIn 1.5s ease-out;
+        }
+
+        .gallery-section h2 {
+            text-align: center;
+            font-size: 4rem;
+            margin-bottom: 50px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .photo-card {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.5s ease;
+            background: #0c182e;
+            padding: 12px;
+            border: 1px solid var(--ouro);
+        }
+
+        .photo-card:hover {
+            transform: translateY(-12px) scale(1.05);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--ouro);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 15px;
+            display: block;
+            transition: filter 0.5s ease;
+        }
+
+        .photo-card:hover img {
+            filter: brightness(1.2);
+        }
+
+        .photo-caption {
+            text-align: center;
+            padding: 18px 0 8px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--ouro);
+        }
+
+        /* === Estilos Responsivos para Celular === */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .letter-content {
+                padding: 40px 30px;
+            }
+
+            .letter-content h2 {
+                font-size: 2.5rem;
+            }
+
+            .letter-content p {
+                font-size: 1.1rem;
+            }
+
+            .gallery-section h2 {
+                font-size: 3rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+
+            .photo-card img {
+                height: 300px;
+            }
+
+            .photo-caption {
+                font-size: 1.6rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr; /* Coluna única no celular */
+            }
+
+            .photo-card img {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="dynamic-background"></canvas>
+    <div id="hearts-container"></div>
+
+    <nav style="position: absolute; top: 20px; right: 20px; z-index: 10; display: flex; gap: 15px; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; color: var(--ouro);">
+        <span style="font-weight: 500;">Início</span>
+        <span>Nossa Carta</span>
+        <span>Galeria</span>
+    </nav>
+
+    <section class="hero">
+        <h1>Para Minha Linda Mulher 💙</h1>
+        <p>Um pequeno espaço dedicado a nós, onde o tempo não importa, apenas o amor verdadeiro que sinto por você.</p>
+    </section>
+
+    <section class="love-letter">
+        <div class="letter-content">
+            <h2>Nossa História de Amor</h2>
+            <p>O universo tem caminhos surpreendentes para nos guiar. Um simples aplicativo foi a ponte para que nossos caminhos se cruzassem. Desde que começamos a conversar, tive a certeza absoluta de que encontrei alguém rara.</p>
+            <p>Muitas pessoas dão importância excessiva para números, para o tempo, ou para a diferença de idade. Mas para mim, quando duas almas se reconhecem, o tempo é apenas um detalhe bobo. O que sinto por você é imenso, maduro, seguro e, acima de tudo, verdadeiro.</p>
+            <p>Desenvolvi esta página em tons de azul profundo e ouro, porque sei o quanto você ama essa cor e porque você merece algo tão elegante e único. Quero que saiba que estou aqui, admirando a mulher incrível que você é, e ansioso por todos os momentos lindos que ainda vamos viver juntos.</p>
+        </div>
+    </section>
+
+    <section class="gallery-section">
+        <h2>Nossos Momentos</h2>
+        <div class="gallery-grid">
+            <div class="photo-card">
+                <img src="amor1.jpg" alt="Pôr do sol" onerror="this.src='https://via.placeholder.com/600x400/0c182e/e4b256?text=Foto+Amor+1'">
+                <div class="photo-caption">Melhor dia</div>
+            </div>
+            <div class="photo-card">
+                <img src="amor2.jpg" alt="Seu sorriso" onerror="this.src='https://via.placeholder.com/600x400/0c182e/e4b256?text=Foto+Amor+2'">
+                <div class="photo-caption">Seu sorriso</div>
+            </div>
+            <div class="photo-card">
+                <img src="amor3.jpg" alt="Momentos juntos" onerror="this.src='https://via.placeholder.com/600x400/0c182e/e4b256?text=Foto+Amor+3'">
+                <div class="photo-caption">Dias incríveis</div>
+            </div>
+            <div class="photo-card">
+                <img src="amor4.jpg" alt="Minha paz" onerror="this.src='https://via.placeholder.com/600x400/0c182e/e4b256?text=Foto+Amor+4'">
+                <div class="photo-caption">Minha paz</div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 40px; font-family: 'Montserrat', sans-serif; font-size: 0.8rem; color: var(--texto-p); position: relative; z-index: 1;">
+        <p>&copy; 2024 - Criado com amor eterno</p>
+    </footer>
+
+    <script>
+        // === Script para Fundo Dinâmico de Partículas ===
+        const canvas = document.getElementById('dynamic-background');
+        const ctx = canvas.getContext('2d');
+        let width, height, particles = [];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            particles = [];
+            for (let i = 0; i < 70; i++) {
+                particles.push(new Particle());
+            }
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.radius = Math.random() * 2 + 1;
+                this.dx = (Math.random() - 0.5) * 0.5; // Velocidade lenta e suave
+                this.dy = (Math.random() - 0.5) * 0.5;
+                const colors = ['rgba(30, 58, 138, 0.4)', 'rgba(59, 130, 246, 0.3)', 'rgba(228, 178, 86, 0.2)'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+            update() {
+                this.x += this.dx;
+                this.y += this.dy;
+                if (this.x < 0 || this.x > width) this.dx *= -1;
+                if (this.y < 0 || this.y > height) this.dy *= -1;
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // === Script para Corações Flutuantes Aprimorado ===
+        function createHeart() {
+            const container = document.getElementById('hearts-container');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            const symbols = ['💙', '✨', '💛'];
+            heart.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            const size = Math.random() * 1.8 + 0.8;
+            heart.style.transform = `scale(${size})`;
+            heart.style.animationDuration = Math.random() * 8 + 6 + 's';
+            container.appendChild(heart);
+            setTimeout(() => {
+                heart.remove();
+            }, 12000);
+        }
+        setInterval(createHeart, 600);
+    </script>
+</body>
+</html>
